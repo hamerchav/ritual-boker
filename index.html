@@ -466,7 +466,7 @@
     const btn = slot.querySelector('.fc_button'); if (btn && btn.value !== 'אני רוצה להצטרף') btn.value = 'אני רוצה להצטרף';
     slot.querySelectorAll('.fc-row-field .fc-text').forEach(el => { if (el.textContent.endsWith(':')) el.textContent = el.textContent.slice(0, -1); });
     // marketing consent: say who sends, on which channels, and that removal is always possible
-    const consent = 'אני מאשרת לקבל מהמרחב עדכונים ותוכן שיווקי במייל וב־SMS. אפשר להסיר את עצמך בכל רגע.';
+    const consent = 'אשמח לקבל מהמרחב הזמנות למפגשים הבאים, כלים ותוכן לעסק במייל וב־SMS. אפשר להסיר את עצמך בכל רגע.';
     const ct = slot.querySelector('.fc-confirm-row .fc_confirm_text') || slot.querySelector('.fc-confirm-row p');
     if (ct && ct.textContent !== consent) ct.textContent = consent;
     // sendmsg always forces a "confirm" field to be ticked; marketing consent must be optional (Communications Law 30A).
