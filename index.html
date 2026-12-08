@@ -452,6 +452,9 @@
 <div class="sticky" id="sticky"><a class="btn" href="#join">אני רוצה להצטרף לריטואל</a></div>
 
 <script>
+  // always open at the top: no restoring the last scroll position on reload
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) window.scrollTo(0, 0);
   const v = document.getElementById('reel'), b = document.getElementById('sound'), t = document.getElementById('sound-txt');
   b.addEventListener('click', () => {
     const on = v.muted;
