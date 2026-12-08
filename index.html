@@ -469,6 +469,10 @@
     const consent = 'אני מאשרת לקבל מהמרחב עדכונים ותוכן שיווקי במייל וב־SMS. אפשר להסיר את עצמך בכל רגע.';
     const ct = slot.querySelector('.fc-confirm-row .fc_confirm_text') || slot.querySelector('.fc-confirm-row p');
     if (ct && ct.textContent !== consent) ct.textContent = consent;
+    // sendmsg always forces a "confirm" field to be ticked; marketing consent must be optional (Communications Law 30A).
+    // Changing its type skips that check; the field is still sent as confirm=1 or confirm=0. Done once, so the visitor's own choice is kept.
+    const cb = slot.querySelector('input.fc_confirm');
+    if (cb && !cb.dataset.optional) { cb.dataset.optional = '1'; cb.setAttribute('data-fc-type', 'checkbox'); cb.checked = false; }
   };
   new MutationObserver(fixBtn).observe(slot, { childList: true, subtree: true });
 
