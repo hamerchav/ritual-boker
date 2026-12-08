@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//hamerchav//ritual-boker//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ritual-boker-20261209@hamerchav.github.io
+DTSTAMP:20261208T120000Z
+DTSTART:20261209T064500Z
+DTEND:20261209T074500Z
+SUMMARY:ריטואל הבוקר | המרחב
+LOCATION:הכפר הווירטואלי של המרחב
+DESCRIPTION:הקישור לכפר הווירטואלי יגיע במייל וב-SMS לפני המפגש.
+URL:https://hamerchav.github.io/ritual-boker/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ריטואל הבוקר בעוד 15 דקות
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
