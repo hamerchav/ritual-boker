@@ -247,6 +247,12 @@
     footer { padding-bottom: 36px; }
     .sticky { display: none; }
   }
+  /* device note: the virtual village works from a computer only */
+  .device { margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; max-width: 560px; }
+  .device svg { flex: none; width: 34px; height: 34px; margin-top: 2px; color: var(--ink); }
+  .device p { margin: 0; }
+  .device b { display: block; text-wrap: balance; font-family: var(--f-head); font-weight: 800; font-size: 21px; line-height: 1.3; color: var(--ink); }
+  .device span { display: block; margin-top: 2px; font-size: 19px; line-height: 1.5; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -289,6 +295,7 @@
         <span class="chip">בכפר הווירטואלי של המרחב</span>
         <span class="chip pink">ההשתתפות חינם</span>
       </div>
+      <div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><p><b>למפגש נכנסים ממחשב, נייד או נייח</b><span>הכניסה לכפר הווירטואלי היא ממחשב בלבד, לא מהטלפון. להירשם אפשר גם מהטלפון.</span></p></div>
       <a class="btn" href="#join">אני רוצה להצטרף</a>
     </div>
   </div>
@@ -418,6 +425,7 @@
         <span class="chip">בכפר הווירטואלי של המרחב</span>
         <span class="chip pink">ההשתתפות חינם</span>
       </div>
+      <div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><p><b>למפגש נכנסים ממחשב, נייד או נייח</b><span>הכניסה לכפר הווירטואלי היא ממחשב בלבד, לא מהטלפון. להירשם אפשר גם מהטלפון.</span></p></div>
     </div>
     <div class="formcard">
       <!-- FORM SLOT: paste the registration form embed code inside this div -->

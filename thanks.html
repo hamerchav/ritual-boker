@@ -119,6 +119,12 @@
     .sheet .pv { max-height: 260px; }
     .sheet .btn { width: auto; }
   }
+  /* device note: the virtual village works from a computer only */
+  .device { margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; max-width: 560px; }
+  .device svg { flex: none; width: 34px; height: 34px; margin-top: 2px; color: var(--ink); }
+  .device p { margin: 0; }
+  .device b { display: block; text-wrap: balance; font-family: var(--f-head); font-weight: 800; font-size: 21px; line-height: 1.3; color: var(--ink); }
+  .device span { display: block; margin-top: 2px; font-size: 19px; line-height: 1.5; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -134,6 +140,7 @@
       <span class="chip">מפגש של שעה</span>
       <span class="chip">בכפר הווירטואלי של המרחב</span>
     </div>
+    <div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><p><b>למפגש נכנסים ממחשב, נייד או נייח</b><span>הכניסה לכפר הווירטואלי היא ממחשב בלבד, לא מהטלפון. כדאי לשמור את הקישור כך שיהיה לך במחשב בבוקר המפגש.</span></p></div>
     <div class="cal">
       <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D7%A8%D7%99%D7%98%D7%95%D7%90%D7%9C%20%D7%94%D7%91%D7%95%D7%A7%D7%A8%20%7C%20%D7%94%D7%9E%D7%A8%D7%97%D7%91&amp;dates=20261209T064500Z/20261209T074500Z&amp;details=%D7%94%D7%A7%D7%99%D7%A9%D7%95%D7%A8%20%D7%9C%D7%9B%D7%A0%D7%99%D7%A1%D7%94%20%D7%9C%D7%9E%D7%A4%D7%92%D7%A9%20%D7%91%D7%9B%D7%A4%D7%A8%20%D7%94%D7%95%D7%95%D7%99%D7%A8%D7%98%D7%95%D7%90%D7%9C%D7%99%20%D7%A9%D7%9C%20%D7%94%D7%9E%D7%A8%D7%97%D7%91%3A%0Ahttps%3A%2F%2Fapp.sparkco.space%2Fs%2FThe-Space%3Froom%3DGPl3EDqw9175ih7A88dx&amp;location=https%3A%2F%2Fapp.sparkco.space%2Fs%2FThe-Space%3Froom%3DGPl3EDqw9175ih7A88dx" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M12 13v5M9.5 15.5h5"/></svg>
@@ -141,7 +148,7 @@
       </a>
       <a class="btn alt" href="ritual-haboker.ics" download>הוספה ליומן אחר (אאוטלוק, אייפון)</a>
     </div>
-    <p class="room">הקישור לכניסה למפגש: <a href="https://app.sparkco.space/s/The-Space?room=GPl3EDqw9175ih7A88dx" target="_blank" rel="noopener">כניסה לכפר הווירטואלי<span class="vh"> (נפתח בחלון חדש)</span></a><br><small>הקישור כבר נמצא בזימון ליומן. אפשר להיכנס בבוקר המפגש, כמה דקות לפני <span class="ltr">8:45</span>.</small></p>
+    <p class="room">הקישור לכניסה למפגש: <a href="https://app.sparkco.space/s/The-Space?room=GPl3EDqw9175ih7A88dx" target="_blank" rel="noopener">כניסה לכפר הווירטואלי<span class="vh"> (נפתח בחלון חדש)</span></a><br><small>הקישור כבר נמצא בזימון ליומן. אפשר להיכנס ממחשב בבוקר המפגש, כמה דקות לפני <span class="ltr">8:45</span>.</small></p>
   </div>
 </header>
 
@@ -195,7 +202,7 @@
       <section class="step">
         <div class="hd"><span class="badge num" style="background:var(--ink)">4</span><h3>בבוקר עצמו</h3></div>
         <p>מגיעות בזמן, עם מה שמסתובב לך בראש. את השאר נעשה ביחד.</p>
-        <div class="bring"><span class="chip">קפה</span><span class="chip">דף ועט</span><span class="chip pink">כל מה שמציף אותך</span></div>
+        <div class="bring"><span class="chip">מחשב נייד או נייח</span><span class="chip">קפה</span><span class="chip">דף ועט</span><span class="chip pink">כל מה שמציף אותך</span></div>
       </section>
     </div>
 
