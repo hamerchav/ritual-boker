@@ -28,6 +28,9 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-weight: 500; font-size: 20px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-align: right; overflow-x: clip; max-width: 100vw; }
+  /* sendmsg's form stylesheet shrinks body text to 75% on screens under 512px; 'html body' outranks it */
+  html body { font-size: 20px; }
+  @media (min-width: 900px) { html body { font-size: 21px; } }
   .grid > *, .split > *, .ways > *, .steps > *, .way > *, .people > * { min-width: 0; }
   #form-slot, #form-slot * { max-width: 100% !important; box-sizing: border-box !important; }
   img, video { display: block; max-width: 100%; }
