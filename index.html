@@ -178,7 +178,7 @@
   #form-slot .fc-row-field:has(#1) { order: 1; }
   #form-slot .fc-row-field:has(#email) { order: 2; }
   #form-slot .fc-row-field:has(#cellphone) { order: 3; }
-  #form-slot .fc-confirm-row { order: 4; }
+  #form-slot .fc-checkbox-row { order: 4; }
   #form-slot .fc-button-row { order: 5; display: block !important; }
   #form-slot .fc-row-field .fc-cell-text { display: block !important; margin-bottom: 6px !important; font-family: var(--f-head) !important; font-weight: 700 !important; font-size: 16px !important; color: var(--ink-soft) !important; }
   #form-slot .fc-must-star { color: var(--pink) !important; margin-right: 2px; }
@@ -186,9 +186,15 @@
   #form-slot #email, #form-slot #cellphone { direction: ltr !important; text-align: right !important; }
   #form-slot .fc_input_text::placeholder { color: transparent !important; }
   #form-slot .fc_input_text:focus { outline: none !important; border-color: var(--violet) !important; background: #fff !important; box-shadow: 0 0 0 3px rgba(113,87,255,.18) !important; }
-  #form-slot .fc-confirm-row label { display: flex !important; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 16px !important; color: var(--body) !important; }
-  #form-slot .fc-confirm-row p, #form-slot .fc_confirm_text { margin: 0 !important; font-family: var(--f-body) !important; font-size: 16px !important; font-weight: 600 !important; color: var(--body) !important; }
-  #form-slot .fc_confirm { width: 20px; height: 20px; margin: 2px 0 0 !important; accent-color: var(--violet); flex: none; }
+  /* marketing-consent field: sendmsg draws a yes/no switch that starts on "yes"; the page shows a plain, unticked checkbox with the consent sentence */
+  #form-slot .fc-checkbox-row > .fc-cell-text { display: none !important; }
+  #form-slot .fc-checkbox-row .switch-span-holder, #form-slot .fc-checkbox-row .switch-light > a { display: none !important; }
+  #form-slot .fc-checkbox-row .switch-light { display: flex !important; align-items: flex-start; gap: 10px; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; cursor: pointer; text-align: right !important; }
+  #form-slot .fc-checkbox-row input[type="checkbox"] { position: static !important; opacity: 1 !important; appearance: auto !important; -webkit-appearance: checkbox !important; width: 20px !important; height: 20px !important; margin: 2px 0 0 !important; accent-color: var(--violet); flex: none; clip: auto !important; pointer-events: auto !important; z-index: auto !important; }
+  #form-slot .fc-checkbox-row .switch-light { direction: rtl !important; font-size: 16px !important; color: var(--body) !important; }
+  #form-slot .fc-checkbox-row .switch-light > .consent-txt { position: static !important; left: auto !important; width: auto !important; height: auto !important; text-align: right !important; }
+  #form-slot .fc-checkbox-row .switch-light > .consent-txt::before { display: none !important; content: none !important; }
+  #form-slot .consent-txt { font-family: var(--f-body) !important; font-size: 16px !important; font-weight: 600 !important; line-height: 1.5 !important; color: var(--body) !important; }
   #form-slot .fc-button-row .td { padding: 4px 0 0 !important; }
   #form-slot .fc_button { display: block !important; width: 100% !important; max-width: none !important; min-height: 56px !important; margin: 0 !important; background: var(--ink) !important; color: var(--surface) !important; border: 0 !important; border-radius: 6px !important; font-family: var(--f-head) !important; font-weight: 700 !important; font-size: 19px !important; cursor: pointer; }
   #form-slot .fc_button:hover { background: #1c1d4a !important; }
@@ -416,7 +422,7 @@
       <p class="sub">שלושה פרטים, וזהו. ההשתתפות חינם.</p>
       <div id="form-slot">
         <!-- sendmsg form start -->
-        <div class="fc-form form_346507 type-vertical rtl" data-form-id="346507-00c60209-5dae-ea66-2dd1-d643e6316da6-46317" data-smart="true" style="width: 342px; height: 520px; margin: auto;"><script type="text/javascript" src="https://app.creaditor.com/formCreator/assets/fc-basics.min.js"></script></div>
+        <div class="fc-form form_346507 type-vertical rtl" data-form-id="346507-fde16c68-4f39-b629-8c82-01223a4d6f4e-46317" data-smart="true" style="width: 342px; height: 444px; margin: auto;"><script type="text/javascript" src="https://app.creaditor.com/formCreator/assets/fc-basics.min.js"></script></div>
         <!-- sendmsg form end -->
       </div>
       <p class="privacy-note">הפרטים משמשים להרשמה ולשליחת פרטי המפגש והתזכורות, ונשמרים במערכת "שלח מסר". אין חובה חוקית למסור אותם, אבל בלעדיהם לא נוכל לרשום אותך. המפגש מוקלט. דיוורים שיווקיים יישלחו רק אם סימנת את תיבת האישור. אפשר לעיין בפרטים, לתקן אותם או לבקש למחוק אותם. כל הפרטים ב<a href="privacy.html">מדיניות הפרטיות</a>.</p>
@@ -465,14 +471,15 @@
   const fixBtn = () => {
     const btn = slot.querySelector('.fc_button'); if (btn && btn.value !== 'אני רוצה להצטרף') btn.value = 'אני רוצה להצטרף';
     slot.querySelectorAll('.fc-row-field .fc-text').forEach(el => { if (el.textContent.endsWith(':')) el.textContent = el.textContent.slice(0, -1); });
-    // marketing consent: say who sends, on which channels, and that removal is always possible
-    const consent = 'אשמח לקבל מהמרחב הזמנות למפגשים הבאים, כלים ותוכן לעסק במייל וב־SMS. אפשר להסיר את עצמך בכל רגע.';
-    const ct = slot.querySelector('.fc-confirm-row .fc_confirm_text') || slot.querySelector('.fc-confirm-row p');
-    if (ct && ct.textContent !== consent) ct.textContent = consent;
-    // sendmsg always forces a "confirm" field to be ticked; marketing consent must be optional (Communications Law 30A).
-    // Changing its type skips that check; the field is still sent as confirm=1 or confirm=0. Done once, so the visitor's own choice is kept.
-    const cb = slot.querySelector('input.fc_confirm');
-    if (cb && !cb.dataset.optional) { cb.dataset.optional = '1'; cb.setAttribute('data-fc-type', 'checkbox'); cb.checked = false; }
+    // marketing consent (Communications Law 30A): optional, unticked, and says who sends, on which channels, and that removal is always possible.
+    // The sendmsg yes/no field (id 5) starts on "yes"; set it to "no" once, so the visitor's own choice is kept. It is sent as 1 or 0.
+    const cb = slot.querySelector('.fc-checkbox-row input[type="checkbox"]');
+    if (cb && !cb.dataset.ready) {
+      cb.dataset.ready = '1';
+      cb.checked = false;
+      const lbl = cb.closest('label');
+      if (lbl) { const t = document.createElement('span'); t.className = 'consent-txt'; t.textContent = 'אשמח לקבל מהמרחב הזמנות למפגשים הבאים, כלים ותוכן לעסק במייל וב־SMS. אפשר להסיר את עצמך בכל רגע.'; lbl.appendChild(t); }
+    }
   };
   new MutationObserver(fixBtn).observe(slot, { childList: true, subtree: true });
 
