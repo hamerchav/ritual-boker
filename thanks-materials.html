@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>החומרים של ריטואל הבוקר | המרחב</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEEAE0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Heebo'; font-weight: 700; font-display: swap; src: url('assets/fonts/heebo-hebrew-700.woff2') format('woff2'); unicode-range: U+0590-05FF; }
+  @font-face { font-family: 'Heebo'; font-weight: 800; font-display: swap; src: url('assets/fonts/heebo-hebrew-800.woff2') format('woff2'); unicode-range: U+0590-05FF; }
+  @font-face { font-family: 'Assistant'; font-weight: 200 800; font-display: swap; src: url('assets/fonts/assistant-var-hebrew.woff2') format('woff2'); unicode-range: U+0590-05FF; }
+
+  /* Thank-you page for people who register AFTER the session (9.12):
+     the worksheet, a summary of the ritual, and the promise of the recording.
+     WhatsApp group: the href of #wa-link (the box stays hidden while empty). */
+
+  :root {
+    --ink: #0A0B2E; --ink-soft: #3A3550; --body: #4F4B45;
+    --paper: #EEEAE0; --surface: #FBFAF6; --line: #E7E1D4;
+    --violet: #7157FF; --violet-text: #5B3FE6; --pink: #D6267F; --amber-text: #A85A0B;
+    --spectrum: linear-gradient(90deg, #7157FF 0%, #FF4AA5 26%, #FF688C 50%, #FFB347 74%, #5CE1E6 100%);
+    --f-head: 'Heebo', Arial, sans-serif;
+    --f-body: 'Assistant', 'Heebo', Arial, sans-serif;
+    --f-label: 'Space Grotesk', Arial, sans-serif;
+    --pad: 24px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-weight: 500; font-size: 20px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3, h4, p { margin: 0; }
+  h1, h2, h3, h4 { font-family: var(--f-head); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--pad); position: relative; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  .pink { color: var(--pink); }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  a:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+  .chip { display: inline-block; background: var(--ink); color: var(--surface); border-radius: 3px; padding: 3px 12px 5px; font-family: var(--f-head); font-weight: 700; font-size: 19px; line-height: 1.4; white-space: nowrap; }
+  .chip.pink { background: var(--pink); color: #fff; }
+  .bar { width: 64px; height: 6px; border-radius: 3px; background: var(--spectrum); margin-bottom: 16px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; background: var(--ink); color: var(--surface); border: 1px solid var(--ink); border-radius: 6px; font-family: var(--f-head); font-weight: 700; font-size: 20px; text-decoration: none; text-align: center; }
+  .btn:hover { background: #1c1d4a; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; background: #e8dccb url('assets/bg-room.jpg') center 30% / cover no-repeat; padding-bottom: 56px; }
+  .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 80px; background: linear-gradient(transparent, var(--paper)); pointer-events: none; }
+  .top { height: 70px; display: flex; align-items: center; position: relative; z-index: 1; }
+  .top img { height: 28px; width: auto; }
+  .hero .wrap.copy { position: relative; z-index: 1; padding-top: 18px; }
+  .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--violet); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; box-shadow: 0 0 0 8px rgba(113,87,255,.15); }
+  .ok svg { width: 32px; height: 32px; }
+  .hero h1 { font-size: clamp(40px, 11vw, 76px); }
+  .hero h1 .soft { display: block; font-size: .52em; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+  .hero .lead { margin-top: 14px; font-size: 22px; color: var(--ink-soft); max-width: 30em; }
+  .when { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 7px; }
+  .jump { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* ---------- steps ---------- */
+  main { padding: 8px 0 72px; }
+  main > .wrap > h2 { font-size: clamp(30px, 7.6vw, 44px); }
+  .steps { margin-top: 26px; display: grid; gap: 18px; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px 20px 24px; scroll-margin-top: 16px; }
+  .step .hd { display: flex; align-items: center; gap: 12px; }
+  .badge { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-family: var(--f-label); font-weight: 700; font-size: 17px; flex: none; }
+  .step h3 { font-size: clamp(23px, 6.4vw, 28px); }
+  .step > p { margin-top: 10px; color: var(--body); }
+  .step p b { color: var(--ink); font-family: var(--f-head); font-weight: 700; }
+
+  .sheet { margin-top: 16px; display: grid; gap: 16px; }
+  .sheet .pv { display: block; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; max-height: 230px; box-shadow: 0 10px 24px -14px rgba(10,11,46,.35); }
+  .sheet .pv img { width: 100%; height: auto; }
+  ul.dots { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--body); }
+  ul.dots li { display: flex; gap: 10px; align-items: baseline; }
+  ul.dots li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); flex: none; transform: translateY(-2px); }
+  .sheet .btn { margin-top: 16px; width: 100%; }
+
+  /* summary: one block per stage */
+  .stages { margin-top: 18px; display: grid; gap: 14px; }
+  .stage { border-top: 1px solid var(--line); padding-top: 16px; }
+  .stage:first-child { border-top: 0; padding-top: 0; }
+  .stage .tag { display: inline-block; margin-bottom: 6px; padding: 1px 10px 3px; border-radius: 3px; color: #fff; font-family: var(--f-head); font-weight: 700; font-size: 17px; }
+  .stage h4 { font-size: 24px; color: var(--ink); }
+  .stage p { margin-top: 6px; color: var(--body); }
+  .stage ul.dots { margin-top: 8px; }
+  .stage ul.dots b { color: var(--ink); font-family: var(--f-head); font-weight: 700; }
+  .sizes { margin-top: 10px; display: grid; gap: 8px; }
+  .size { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
+  .size b { display: block; font-family: var(--f-head); font-weight: 800; color: var(--ink); }
+  .size span { color: var(--body); font-size: 18px; }
+  .note { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; color: var(--ink-soft); font-weight: 600; }
+
+  .wa { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .wa p { margin: 0; flex: 1 1 14em; color: var(--ink-soft); font-weight: 600; }
+  .wa .btn { flex: 1 1 auto; }
+
+  .sign { margin-top: 34px; }
+  .sign p { font-family: var(--f-head); font-weight: 800; font-size: 24px; line-height: 1.35; }
+  .sign span { display: block; font-weight: 700; font-size: 20px; color: var(--ink-soft); }
+
+  footer { border-top: 1px solid var(--line); background: var(--surface); padding: 24px 0 30px; font-size: 18px; color: var(--body); }
+  footer .in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+  footer a { color: var(--ink); font-family: var(--f-head); font-weight: 700; padding: 6px 0; display: inline-block; }
+
+  @media (min-width: 760px) {
+    :root { --pad: 32px; }
+    .top { height: 88px; } .top img { height: 32px; }
+    .hero { padding-bottom: 80px; }
+    .step { padding: 28px 32px 30px; }
+    .sheet { grid-template-columns: 240px 1fr; align-items: start; gap: 28px; }
+    .sheet .pv { max-height: 260px; }
+    .sheet .btn { width: auto; }
+    .sizes { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap top"><a href="index.html"><img src="assets/logo.svg" alt="המרחב, חזרה לדף ריטואל הבוקר"></a></div>
+  <div class="wrap copy">
+    <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1><span class="soft">יש! נרשמת</span>החומרים של ריטואל <span class="pink">הבוקר</span></h1>
+    <p class="lead">הכל כאן: דף העבודה, סיכום של הריטואל צעד אחרי צעד, וההקלטה תגיע אלייך בהמשך.</p>
+    <div class="when">
+      <span class="chip">המפגש התקיים ב־<span class="ltr">9.12</span></span>
+      <span class="chip">דף עבודה</span>
+      <span class="chip">סיכום</span>
+      <span class="chip pink">הקלטה בהמשך</span>
+    </div>
+    <div class="jump">
+      <a class="btn" href="assets/worksheet/ritual-haboker-worksheet.pdf" download="ritual-haboker-worksheet.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        הורדת דף העבודה <span class="ltr">(PDF)</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="bar"></div>
+    <h2>מה מחכה לך כאן</h2>
+
+    <div class="steps">
+      <!-- 1: the worksheet -->
+      <section class="step">
+        <div class="hd"><span class="badge" style="background:var(--violet)">1</span><h3>דף העבודה</h3></div>
+        <p>אפשר להדפיס אותו ולמלא כל בוקר, או לעבוד לפיו עם מחברת ועט רגילים.</p>
+        <div class="sheet">
+          <a class="pv" href="assets/worksheet/ritual-haboker-worksheet.pdf" target="_blank" rel="noopener"><img src="assets/worksheet/preview.webp" alt="תצוגה של דף העבודה: ריטואל הבוקר, מהצפה לבהירות" width="910" height="790" loading="lazy"></a>
+          <div>
+            <ul class="dots">
+              <li>שני עמודים, <span class="ltr">A4</span></li>
+              <li>מרוקנת, מסדרת ומתכננת: שלושת שלבי הריטואל</li>
+              <li>טבלה ליום שלך, ודקה של רפלקציה בסופו</li>
+            </ul>
+            <a class="btn" href="assets/worksheet/ritual-haboker-worksheet.pdf" download="ritual-haboker-worksheet.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+              הורדת דף העבודה <span class="ltr">(PDF)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2: the summary -->
+      <section class="step" id="summary">
+        <div class="hd"><span class="badge" style="background:var(--pink)">2</span><h3>הסיכום: מהצפה לבהירות</h3></div>
+        <p>שלושה שלבים שעושים כל בוקר, לפני שהיום מתחיל לרוץ.</p>
+
+        <div class="stages">
+          <div class="stage">
+            <span class="tag" style="background:var(--ink)">לפני שמתחילות</span>
+            <h4>כמה זמן יש לי באמת היום?</h4>
+            <p>כותבות מספר אמיתי של שעות נטו, לא משאלה. ומתכננות רק כשלושה רבעים ממנו. הרבע שנשאר שומר מקום לבלת"מים, ומאפשר לסיים את היום בתחושה שהצלחת.</p>
+          </div>
+
+          <div class="stage">
+            <span class="tag" style="background:var(--violet-text)">שלב 1</span>
+            <h4>מרוקנת: שופכת הכל מהראש</h4>
+            <p>שלוש עד ארבע דקות שבהן כותבות הכל: משימות, רעיונות, דאגות ופרויקטים. בלי סדר ובלי סינון. מה שכתוב על הדף כבר לא צריך להחזיק בראש. בסוף מקיפות בעיגול את מה שרוצות לגעת בו היום.</p>
+          </div>
+
+          <div class="stage">
+            <span class="tag" style="background:var(--pink)">שלב 2</span>
+            <h4>מסדרת: משימת הכוכב והצעד הקטן</h4>
+            <ul class="dots">
+              <li><span><b>בוחרות משימה מקדמת אחת:</b> המשימה שאם אעשה אותה היום, היא תקדם את העסק יותר מכל דבר אחר.</span></li>
+              <li><span><b>שואלות אם אני דוחה אותה, ולמה.</b> בדרך כלל זה פחד (מסירוב, מביקורת, מכישלון), או שהמשימה גדולה ומסורבלת מדי.</span></li>
+              <li><span><b>מוצאות משימת התנעה של עד רבע שעה</b> שמזיזה אותה: סימולציה מול קולגה, מענה להתנגדויות, פירוק לשאלות.</span></li>
+              <li><span><b>ממיינות:</b> מה שנגמר בישיבה אחת של עד 45 דקות הוא בלוק. מה שארוך מזה הוא פרויקט, ומפרקות אותו לבלוקים ובוחרות אחד או שניים להיום.</span></li>
+            </ul>
+            <div class="sizes">
+              <div class="size"><b>מתניעה או סוגרת</b><span>עד 15 דקות. סוגרת קצה, כותבת שורה ראשונה, משלמת חשבון.</span></div>
+              <div class="size"><b>אוספת או יוצרת</b><span>בערך 30 דקות. רפרנסים, גאנט תוכן, טיוטה ראשונה.</span></div>
+              <div class="size"><b>מעמיקה</b><span>עד 45 דקות. הצעת מחיר, מבנה לסדנה. בלי התראות בכלל.</span></div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <span class="tag" style="background:var(--amber-text)">שלב 3</span>
+            <h4>מתכננת: היום שלי בטבלה אחת</h4>
+            <p>לכל בלוק כותבות שעה, כמה זמן הוא ייקח ואיזו אנרגיה הוא דורש: יצירה, ריכוז, אנשים, טכני או אומץ. משבצות לפי השעון הביולוגי שלך, ופותחות את היום ב־15 דקות של משימת האומץ או ההתנעה.</p>
+          </div>
+
+          <div class="stage">
+            <span class="tag" style="background:var(--ink)">בסוף היום</span>
+            <h4>דקה אחת של רפלקציה</h4>
+            <ul class="dots">
+              <li>איך הרגיש לי היום? מילה אחת.</li>
+              <li>מה עבד? בלוק אחד שאני גאה בו.</li>
+              <li>מה אעשה אחרת מחר? דבר אחד קטן.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="note">עסק הוא מרתון. גם אם השלמת רק את משימת הכוכב, זה יום של התקדמות אמיתית.</p>
+      </section>
+
+      <!-- 3: the recording -->
+      <section class="step">
+        <div class="hd"><span class="badge" style="background:var(--amber-text)">3</span><h3>ההקלטה תגיע בהמשך</h3></div>
+        <p>בהקלטה של המפגש היה שיבוש, ולכן נקליט את ההדרכה מחדש. <b>כשהיא תהיה מוכנה, נשלח אותה לכל מי שנרשמה.</b> בינתיים, דף העבודה והסיכום מספיקים כדי להתחיל כבר מחר בבוקר.</p>
+        <div class="wa" id="wa" hidden>
+          <p>עוד לא בקבוצת הוואטסאפ?</p>
+          <a class="btn" id="wa-link" href="https://chat.whatsapp.com/I4J3tBlhc2I1WSKblA03TM" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1z"/></svg>
+            להצטרפות לקבוצה<span class="vh"> (נפתח בוואטסאפ)</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <div class="sign">
+      <p>בוקר טוב ומסודר,<span>גליה ומרב, המרחב</span></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap in">
+    <img src="assets/logo.svg" alt="המרחב" style="height:24px;width:auto">
+    <span>גליה שמרון</span>
+    <a href="accessibility.html">הצהרת נגישות</a>
+    <a href="privacy.html">מדיניות פרטיות</a>
+  </div>
+</footer>
+
+<script>
+  // Show the WhatsApp box only once its link is filled in
+  if (document.getElementById('wa-link').getAttribute('href')) document.getElementById('wa').hidden = false;
+</script>
+</body>
+</html>
