@@ -32,8 +32,8 @@
   html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-weight: 500; font-size: 20px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   img { display: block; max-width: 100%; }
-  h1, h2, h3, h4, p { margin: 0; }
-  h1, h2, h3, h4 { font-family: var(--f-head); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-family: var(--f-head); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
   p { text-wrap: pretty; }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--pad); position: relative; }
   .ltr { direction: ltr; unicode-bidi: isolate; }
@@ -48,6 +48,8 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; background: var(--ink); color: var(--surface); border: 1px solid var(--ink); border-radius: 6px; font-family: var(--f-head); font-weight: 700; font-size: 20px; text-decoration: none; text-align: center; }
   .btn:hover { background: #1c1d4a; }
   .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn.alt { background: rgba(251,250,246,.9); color: var(--ink); }
+  .btn.alt:hover { background: #fff; }
 
   /* ---------- hero ---------- */
   .hero { position: relative; overflow: hidden; background: #e8dccb url('assets/bg-room.jpg') center 30% / cover no-repeat; padding-bottom: 56px; }
@@ -82,21 +84,6 @@
   ul.dots li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); flex: none; transform: translateY(-2px); }
   .sheet .btn { margin-top: 16px; width: 100%; }
 
-  /* summary: one block per stage */
-  .stages { margin-top: 18px; display: grid; gap: 14px; }
-  .stage { border-top: 1px solid var(--line); padding-top: 16px; }
-  .stage:first-child { border-top: 0; padding-top: 0; }
-  .stage .tag { display: inline-block; margin-bottom: 6px; padding: 1px 10px 3px; border-radius: 3px; color: #fff; font-family: var(--f-head); font-weight: 700; font-size: 17px; }
-  .stage h4 { font-size: 24px; color: var(--ink); }
-  .stage p { margin-top: 6px; color: var(--body); }
-  .stage ul.dots { margin-top: 8px; }
-  .stage ul.dots b { color: var(--ink); font-family: var(--f-head); font-weight: 700; }
-  .sizes { margin-top: 10px; display: grid; gap: 8px; }
-  .size { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
-  .size b { display: block; font-family: var(--f-head); font-weight: 800; color: var(--ink); }
-  .size span { color: var(--body); font-size: 18px; }
-  .note { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; color: var(--ink-soft); font-weight: 600; }
-
   .wa { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
   .wa p { margin: 0; flex: 1 1 14em; color: var(--ink-soft); font-weight: 600; }
   .wa .btn { flex: 1 1 auto; }
@@ -117,7 +104,6 @@
     .sheet { grid-template-columns: 240px 1fr; align-items: start; gap: 28px; }
     .sheet .pv { max-height: 260px; }
     .sheet .btn { width: auto; }
-    .sizes { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
@@ -128,7 +114,7 @@
   <div class="wrap copy">
     <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h1><span class="soft">יש! נרשמת</span>החומרים של ריטואל <span class="pink">הבוקר</span></h1>
-    <p class="lead">הכל כאן: דף העבודה, סיכום של הריטואל צעד אחרי צעד, וההקלטה תגיע אלייך בהמשך.</p>
+    <p class="lead">הכל כאן: דף העבודה והסיכום להדפסה. את ההקלטה נשלח אלייך בהמשך.</p>
     <div class="when">
       <span class="chip">המפגש התקיים ב־<span class="ltr">9.12</span></span>
       <span class="chip">דף עבודה</span>
@@ -139,6 +125,10 @@
       <a class="btn" href="assets/worksheet/ritual-haboker-worksheet.pdf" download="ritual-haboker-worksheet.pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
         הורדת דף העבודה <span class="ltr">(PDF)</span>
+      </a>
+      <a class="btn alt" href="assets/worksheet/ritual-haboker-summary.pdf" download="ritual-haboker-summary.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        הורדת הסיכום <span class="ltr">(PDF)</span>
       </a>
     </div>
   </div>
@@ -170,64 +160,30 @@
         </div>
       </section>
 
-      <!-- 2: the summary -->
+      <!-- 2: the summary cheat sheet -->
       <section class="step" id="summary">
-        <div class="hd"><span class="badge" style="background:var(--pink)">2</span><h3>הסיכום: מהצפה לבהירות</h3></div>
-        <p>שלושה שלבים שעושים כל בוקר, לפני שהיום מתחיל לרוץ.</p>
-
-        <div class="stages">
-          <div class="stage">
-            <span class="tag" style="background:var(--ink)">לפני שמתחילות</span>
-            <h4>כמה זמן יש לי באמת היום?</h4>
-            <p>כותבות מספר אמיתי של שעות נטו, לא משאלה. ומתכננות רק כשלושה רבעים ממנו. הרבע שנשאר שומר מקום לבלת"מים, ומאפשר לסיים את היום בתחושה שהצלחת.</p>
-          </div>
-
-          <div class="stage">
-            <span class="tag" style="background:var(--violet-text)">שלב 1</span>
-            <h4>מרוקנת: שופכת הכל מהראש</h4>
-            <p>שלוש עד ארבע דקות שבהן כותבות הכל: משימות, רעיונות, דאגות ופרויקטים. בלי סדר ובלי סינון. מה שכתוב על הדף כבר לא צריך להחזיק בראש. בסוף מקיפות בעיגול את מה שרוצות לגעת בו היום.</p>
-          </div>
-
-          <div class="stage">
-            <span class="tag" style="background:var(--pink)">שלב 2</span>
-            <h4>מסדרת: משימת הכוכב והצעד הקטן</h4>
+        <div class="hd"><span class="badge" style="background:var(--pink)">2</span><h3>הסיכום להדפסה</h3></div>
+        <p>כרטיסייה של עמוד אחד, לשים ליד המחשב. כל הריטואל במבט אחד, כדי שתוכלי לעשות אותו לבד בכל בוקר.</p>
+        <div class="sheet">
+          <a class="pv" href="assets/worksheet/ritual-haboker-summary.pdf" target="_blank" rel="noopener"><img src="assets/worksheet/summary-preview.webp" alt="תצוגה של הסיכום: ריטואל הבוקר, כרטיסיית עבודה קומפקטית לשולחן העבודה" width="910" height="790" loading="lazy"></a>
+          <div>
             <ul class="dots">
-              <li><span><b>בוחרות משימה מקדמת אחת:</b> המשימה שאם אעשה אותה היום, היא תקדם את העסק יותר מכל דבר אחר.</span></li>
-              <li><span><b>שואלות אם אני דוחה אותה, ולמה.</b> בדרך כלל זה פחד (מסירוב, מביקורת, מכישלון), או שהמשימה גדולה ומסורבלת מדי.</span></li>
-              <li><span><b>מוצאות משימת התנעה של עד רבע שעה</b> שמזיזה אותה: סימולציה מול קולגה, מענה להתנגדויות, פירוק לשאלות.</span></li>
-              <li><span><b>ממיינות:</b> מה שנגמר בישיבה אחת של עד 45 דקות הוא בלוק. מה שארוך מזה הוא פרויקט, ומפרקות אותו לבלוקים ובוחרות אחד או שניים להיום.</span></li>
+              <li>עמוד אחד, <span class="ltr">A4</span></li>
+              <li>שלושת השלבים, כל אחד בארבע או חמש דקות</li>
+              <li>סוגי הבלוקים, סוגי האנרגיה והרפלקציה של סוף היום</li>
             </ul>
-            <div class="sizes">
-              <div class="size"><b>מתניעה או סוגרת</b><span>עד 15 דקות. סוגרת קצה, כותבת שורה ראשונה, משלמת חשבון.</span></div>
-              <div class="size"><b>אוספת או יוצרת</b><span>בערך 30 דקות. רפרנסים, גאנט תוכן, טיוטה ראשונה.</span></div>
-              <div class="size"><b>מעמיקה</b><span>עד 45 דקות. הצעת מחיר, מבנה לסדנה. בלי התראות בכלל.</span></div>
-            </div>
-          </div>
-
-          <div class="stage">
-            <span class="tag" style="background:var(--amber-text)">שלב 3</span>
-            <h4>מתכננת: היום שלי בטבלה אחת</h4>
-            <p>לכל בלוק כותבות שעה, כמה זמן הוא ייקח ואיזו אנרגיה הוא דורש: יצירה, ריכוז, אנשים, טכני או אומץ. משבצות לפי השעון הביולוגי שלך, ופותחות את היום ב־15 דקות של משימת האומץ או ההתנעה.</p>
-          </div>
-
-          <div class="stage">
-            <span class="tag" style="background:var(--ink)">בסוף היום</span>
-            <h4>דקה אחת של רפלקציה</h4>
-            <ul class="dots">
-              <li>איך הרגיש לי היום? מילה אחת.</li>
-              <li>מה עבד? בלוק אחד שאני גאה בו.</li>
-              <li>מה אעשה אחרת מחר? דבר אחד קטן.</li>
-            </ul>
+            <a class="btn" href="assets/worksheet/ritual-haboker-summary.pdf" download="ritual-haboker-summary.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+              הורדת הסיכום <span class="ltr">(PDF)</span>
+            </a>
           </div>
         </div>
-
-        <p class="note">עסק הוא מרתון. גם אם השלמת רק את משימת הכוכב, זה יום של התקדמות אמיתית.</p>
       </section>
 
       <!-- 3: the recording -->
       <section class="step">
         <div class="hd"><span class="badge" style="background:var(--amber-text)">3</span><h3>ההקלטה תגיע בהמשך</h3></div>
-        <p>בהקלטה של המפגש היה שיבוש, ולכן נקליט את ההדרכה מחדש. <b>כשהיא תהיה מוכנה, נשלח אותה לכל מי שנרשמה.</b> בינתיים, דף העבודה והסיכום מספיקים כדי להתחיל כבר מחר בבוקר.</p>
+        <p>בהקלטה של המפגש היה שיבוש, ולכן נקליט את ההדרכה מחדש. <b>כשהיא תהיה מוכנה, נשלח אותה לכל מי שנרשמה.</b> בינתיים, עם דף העבודה והסיכום אפשר להתחיל כבר מחר בבוקר.</p>
         <div class="wa" id="wa" hidden>
           <p>עוד לא בקבוצת הוואטסאפ?</p>
           <a class="btn" id="wa-link" href="https://chat.whatsapp.com/I4J3tBlhc2I1WSKblA03TM" target="_blank" rel="noopener">
